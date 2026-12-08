@@ -114,15 +114,7 @@ const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){retu
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let A=ld("ar_ans",{}),N=ld("ar_notes",[]);
 
-const P=Q.map(x=>{const q=x[1],a=x[2];
-if(/^ضع \(✓\) أو \(✗\):/.test(q)){const o=["✓ صح","✗ خطأ"];return{t:"tf",q:q.replace(/^ضع \(✓\) أو \(✗\):\s*/,""),o,c:o.find(v=>v[0]===a[0])}}
-const m=q.match(/^(.*?)\s*\[(.*)\]\s*$/);
-if(m){const o=m[2].split(" – ");return{t:"mc",q:m[1],o,c:o.find(v=>a.includes(v))}}
-return{t:"tx",q,o:[]}});
-$("#list").innerHTML=Q.map((x,i)=>{const p=P[i];
-const inp=p.t==="tx"?`<textarea rows="2" data-i="${i}" placeholder="اكتب إجابتك هنا…"></textarea>`:`<div class="ops ${p.t}">`+p.o.map(v=>`<button class="op${A[i]===v?" sel":""}" data-v="${v}">${v}</button>`).join("")+`</div>`;
-return `<article class="c" data-s="${x[0]}" data-i="${i}"><span class="n">${i+1}</span><p class="q">${p.q}</p>${inp}<button class="sh">أظهر الإجابة</button><div class="a" hidden><b>الإجابة الصحيحة:</b> ${x[2]}</div></article>`}).join("");
-function mark(c){const p=P[+c.dataset.i],h=c.querySelector(".a").hidden;c.querySelectorAll(".op").forEach(b=>{b.classList.toggle("right",!h&&b.dataset.v===p.c);b.classList.toggle("wrong",!h&&b.classList.contains("sel")&&b.dataset.v!==p.c)})}
+$("#list").innerHTML=Q.map((x,i)=>`<article class="c" data-s="${x[0]}"><span class="n">${i+1}</span><p class="q">${x[1]}</p><textarea rows="2" data-i="${i}" placeholder="اكتب إجابتك هنا…"></textarea><button class="sh">أظهر الإجابة</button><div class="a" hidden><b>الإجابة الصحيحة:</b> ${x[2]}</div></article>`).join("");
 document.querySelectorAll("textarea[data-i]").forEach(t=>t.value=A[t.dataset.i]||"");
 $("#tabs").innerHTML=["الكل",...S].map((s,j)=>`<button class="t${j?"":" on"}" data-f="${j-1}">${s}</button>`).join("");
 
