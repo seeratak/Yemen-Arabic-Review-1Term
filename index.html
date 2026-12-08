@@ -29,6 +29,14 @@ main{max-width:760px;margin:16px auto 90px;padding:0 16px}
 .q{margin:0 0 6px;font-weight:700}
 textarea{width:100%;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--ln);border-radius:6px;padding:6px 10px;resize:vertical}
 .sh{margin-top:6px}
+.ops{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:8px 0}
+.ops.tf{grid-template-columns:1fr 1fr}
+.op{padding:8px 12px;text-align:center;border:2px solid var(--ln);border-radius:8px;color:var(--ink);background:var(--bg)}
+.tf .op{font-size:22px;padding:14px 12px;font-weight:700}
+.op.sel{border-color:var(--ac);background:var(--ac);color:#fff}
+.op.right{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.op.sel.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.op.wrong{background:var(--mg);border-color:var(--mg);color:#fff}
 .a,.ok{background:var(--okbg);color:var(--ok);border-radius:6px;padding:6px 12px;margin-top:8px}
 .cmp{display:grid;gap:8px;grid-template-columns:1fr 1fr}
 .me{background:var(--bg);border-radius:6px;padding:6px 12px;margin-top:8px}
@@ -107,14 +115,68 @@ const Q=[
 [3,"ما معنى (وامق)؟ [مسحور – تائه – عاشق – فاسق]","عاشق"],
 [3,"إلامَ يرمز السيف في النص؟","كناية عن القوة والثورة."],
 [3,"إلى أي مدرسة أدبية ينتمي نص «فراق وشوق»؟","المدرسة الكلاسيكية."],
-[3,"ما العاطفة المسيطرة على الشاعر؟","عاطفة حزن وشوق."]
+[3,"ما العاطفة المسيطرة على الشاعر؟","عاطفة حزن وشوق."],
+[0,"ضع (✓) أو (✗): معنى (دون): غير.","✓ صح"],
+[0,"ضع (✓) أو (✗): مفرد (الأمثال): المثيل.","✓ صح"],
+[0,"ضع (✓) أو (✗): (أنتم) من ضمائر الغائب.","✗ خطأ — من ضمائر المخاطب"],
+[0,"ضع (✓) أو (✗): (لا) في «لا تضربوا» نوعها: ناهية.","✓ صح"],
+[0,"من الآية الأولى: ما نوع (ما) في «ما لا يملك لهم رزقًا»؟ ولمن يعود الضمير في (ولا يستطيعون)؟","اسم موصول بمعنى (الذي)، ويعود الضمير على ما يعبدون من دون الله."],
+[0,"اختر: معنى (نضرة): [فرحًا – نشاطًا – غرورًا – حسنًا]","حسنًا"],
+[0,"أُبهر الكاتب بأمرين في فقرة «النور الذي اتبعوه»، ما هما؟","١- العظمة والاقتدار في بناء العالم الجديد. ٢- السرعة في نشر دين التوحيد."],
+[0,"وضّح المقصود بحقيقة التوحيد، وما فعله بالعالم كما صوّر الكاتب.","هي الإيمان بالله تعالى وحده لا شريك له، وقد نظّف العالم من أدران الوثنية التي تراكمت عبر السنين."],
+[0,"ضع (✓) أو (✗): مصدر الفعل (يوقظ): إيقاظ.","✓ صح"],
+[0,"ضع (✓) أو (✗): ضد (الهول): الخطر.","✗ خطأ"],
+[0,"ضع (✓) أو (✗): مرادف (حريًّا): جديرًا.","✓ صح"],
+[0,"ضع (✓) أو (✗): (لنفسه) في الفقرة توكيد لفظي.","✗ خطأ"],
+[1,"ضع (✓) أو (✗): حافظت الكلاسيكية على بنية القصيدة العربية.","✓ صح"],
+[1,"ضع (✓) أو (✗): تأثر ميخائيل نعيمة بالرومانسية الأمريكية.","✓ صح"],
+[1,"ضع (✓) أو (✗): من عوامل نشأة الرومانسية الاتصال بالغرب.","✓ صح"],
+[1,"ضع (✓) أو (✗): أولت الدولة العثمانية اهتمامًا بالشعراء والأدباء.","✗ خطأ — أهملتهم"],
+[1,"ضع (✓) أو (✗): التعبير عن الهموم فلسفة المدرسة الرومانسية.","✓ صح"],
+[1,"ضع (✓) أو (✗): اهتم عبد القاهر الجرجاني باللفظ والمعنى مع الفصل بينهما.","✗ خطأ — مع الربط بينهما"],
+[1,"ضع (✓) أو (✗): بدأت قضية اللفظ والمعنى من بداية العصر العباسي.","✓ صح"],
+[1,"ضع (✓) أو (✗): لم يعرف تراثنا القديم المسرحية.","✓ صح"],
+[1,"ضع (✓) أو (✗): المقالة تكتب بشكل عفوي سريع.","✗ خطأ — تكتب وفق خطة مدروسة ومنهجية"],
+[1,"ضع (✓) أو (✗): قيام حركات التحرر في الدول العربية من عوامل نشأة الكلاسيكية.","✓ صح"],
+[1,"ضع (✓) أو (✗): المدح من الأغراض الشعرية التقليدية.","✓ صح"],
+[1,"ضع (✓) أو (✗): أسهمت الترجمة برفد اللغة العربية بكلمات جديدة معربة.","✓ صح"],
+[1,"ضع (✓) أو (✗): شهد عصر المماليك نشاطًا في الترجمة.","✗ خطأ — عصر النهضة الحديث"],
+[1,"اختر: تحول الجمهور إلى الأدب الشعبي من أسباب ضعف الأدب في العصر: [العباسي – الأندلسي – العثماني – الحديث]","العثماني"],
+[1,"اختر: العمل الأدبي الذي يقوم على الحوار: [المسرحية – القصة – الرواية – المقالة]","المسرحية"],
+[1,"اختر: البديع والمعاني والبيان مسميات تندرج من علم: [النقد – البلاغة – الأسلوب]","البلاغة"],
+[1,"اختر: الشعر القصصي والمسرحي هو شعر: [غنائي – موضوعي – حر – تعليمي]","موضوعي"],
+[1,"اختر: نوع من النثر ذاعت طريقته بدقة الصناعة: [الخاطرة – المقالة – المقامة]","المقامة"],
+[1,"اختر: أحد هؤلاء الكتاب من مجددي النثر في مرحلته الأولى: [محمد عبده – رفاعة الطهطاوي – عبد الرحمن اللواكبي]","رفاعة الطهطاوي"],
+[1,"اختر: العقاد من رواد جماعة: [الديوان – المهجر – أبولو – الإحياء]","الديوان"],
+[1,"اختر: إلغاء ديوان الإنشاء كان من أسباب ضعف الأدب في العصر: [العباسي – المملوكي – العثماني – الحديث]","العثماني"],
+[2,"من عبارة «فالأفضل أن نذهب إلى الأعمال القريبة مشيًا لا ركوبًا»: استخرج حالًا مفردة.","مشيًا"],
+[2,"أعرب (الأعمال) في العبارة السابقة.","اسم مجرور بـ(إلى) وعلامة جره الكسرة."],
+[2,"أعرب (طويلة) في «لفترة طويلة».","نعت مجرور وعلامة جره الكسرة."],
+[2,"أعرب (عشرين) في «لمدة عشرين دقيقة».","مضاف إليه مجرور وعلامة جره الياء."],
+[2,"علل: حذف ناصب المصدر في (لبيك).","لأنه دال على الدعاء، وهو مصدر سماعي."],
+[2,"علل: ورود الضمير المنفصل (أنا) قبل (ومحمد) في «قرأتُ أنا ومحمد قصة الأخنف».","لوجود ضمير الرفع المتصل (التاء)، فيُفصل بينه وبين الاسم الظاهر المعطوف (محمد) بضمير منفصل (أنا)."],
+[2,"اختر: «رأيتُ الأعشى وهو نائم» — الجملة (وهو نائم): [حال – صفة – مفعول به – مفعول لأجله]","حال"],
+[2,"أعرب (يتركوا) في «من غير أن يتركوا أثرًا حيًّا».","فعل مضارع منصوب بـ(أن) وعلامة نصبه حذف النون، والواو ضمير متصل في محل رفع فاعل."],
+[3,"من نص «وصف السفينة»: اختر جمع (عين): [عيناء – معاين – عيون – أعيان]","عيون"],
+[3,"ما معنى (القداح)؟ وما جمع (وعل)؟","القداح: السهام — وجمع (وعل): وعول."],
+[3,"من نص «فراق وشوق»: ما مفرد (خوافق)؟","خافق."],
+[3,"لماذا اعتمد الشاعر في البيتين على الخبر دون الإنشاء؟","لأنه أراد أن ينقل شكواه ويصوّرها بطريقة أمينة واضحة."]
 ];
+const O=Q.map((_,i)=>i).sort((a,b)=>Q[a][0]-Q[b][0]||a-b);
 const $=s=>document.querySelector(s);
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let A=ld("ar_ans",{}),N=ld("ar_notes",[]);
 
-$("#list").innerHTML=Q.map((x,i)=>`<article class="c" data-s="${x[0]}"><span class="n">${i+1}</span><p class="q">${x[1]}</p><textarea rows="2" data-i="${i}" placeholder="اكتب إجابتك هنا…"></textarea><button class="sh">أظهر الإجابة</button><div class="a" hidden><b>الإجابة الصحيحة:</b> ${x[2]}</div></article>`).join("");
+const P=Q.map(x=>{const q=x[1],a=x[2];
+if(/^ضع \(✓\) أو \(✗\):/.test(q)){const o=["✓ صح","✗ خطأ"];return{t:"tf",q:q.replace(/^ضع \(✓\) أو \(✗\):\s*/,""),o,c:o.find(v=>v[0]===a[0])}}
+const m=q.match(/^(.*?)\s*\[(.*)\]\s*$/);
+if(m){const o=m[2].split(" – ");return{t:"mc",q:m[1],o,c:o.find(v=>a.includes(v))}}
+return{t:"tx",q,o:[]}});
+$("#list").innerHTML=O.map((i,n)=>{const x=Q[i],p=P[i];
+const inp=p.t==="tx"?`<textarea rows="2" data-i="${i}" placeholder="اكتب إجابتك هنا…"></textarea>`:`<div class="ops ${p.t}">`+p.o.map(v=>`<button class="op${A[i]===v?" sel":""}" data-v="${v}">${v}</button>`).join("")+`</div>`;
+return `<article class="c" data-s="${x[0]}" data-i="${i}"><span class="n">${n+1}</span><p class="q">${p.q}</p>${inp}<button class="sh">أظهر الإجابة</button><div class="a" hidden><b>الإجابة الصحيحة:</b> ${x[2]}</div></article>`}).join("");
+function mark(c){const p=P[+c.dataset.i],h=c.querySelector(".a").hidden;c.querySelectorAll(".op").forEach(b=>{b.classList.toggle("right",!h&&b.dataset.v===p.c);b.classList.toggle("wrong",!h&&b.classList.contains("sel")&&b.dataset.v!==p.c)})}
 document.querySelectorAll("textarea[data-i]").forEach(t=>t.value=A[t.dataset.i]||"");
 $("#tabs").innerHTML=["الكل",...S].map((s,j)=>`<button class="t${j?"":" on"}" data-f="${j-1}">${s}</button>`).join("");
 
@@ -126,19 +188,24 @@ document.querySelectorAll(".t").forEach(t=>t.classList.toggle("on",t===b));
 const f=+b.dataset.f;document.querySelectorAll(".c").forEach(c=>c.hidden=f>=0&&+c.dataset.s!==f)};
 
 $("#list").addEventListener("input",e=>{const t=e.target;if(t.dataset.i===undefined)return;A[t.dataset.i]=t.value;sv("ar_ans",A);prog()});
-$("#list").addEventListener("click",e=>{if(!e.target.classList.contains("sh"))return;
-const a=e.target.nextElementSibling;a.hidden=!a.hidden;e.target.textContent=a.hidden?"أظهر الإجابة":"أخفِ الإجابة"});
+$("#list").addEventListener("click",e=>{const c=e.target.closest(".c");if(!c)return;const i=c.dataset.i;
+if(e.target.classList.contains("sh")){const a=c.querySelector(".a");a.hidden=!a.hidden;e.target.textContent=a.hidden?"أظهر الإجابة":"أخفِ الإجابة";mark(c)}
+else if(e.target.classList.contains("op")){const v=e.target.dataset.v,was=e.target.classList.contains("sel");
+c.querySelectorAll(".op").forEach(b=>b.classList.remove("sel"));
+if(was)delete A[i];else{A[i]=v;e.target.classList.add("sel")}
+sv("ar_ans",A);prog();mark(c)}});
 
 function back(){$("#res").hidden=true;$("#list").hidden=false}
 $("#save").onclick=()=>{sv("ar_ans",A);
 const n=Object.values(A).filter(v=>v.trim()).length;
 $("#res").innerHTML=`<h2>تم حفظ إجاباتك</h2><p>أجبت عن ${n} من ${Q.length}. قارن إجابتك بالإجابة الصحيحة.</p><button id="bk" class="p">العودة للأسئلة</button><div style="height:12px"></div>`+
-Q.map((x,i)=>`<div class="r"><p class="q">${i+1}. ${x[1]}</p><div class="cmp"><div class="me"><b>إجابتك</b><span></span></div><div class="ok"><b>الإجابة الصحيحة</b>${x[2]}</div></div></div>`).join("");
-document.querySelectorAll("#res .me span").forEach((s,i)=>{const v=(A[i]||"").trim();s.textContent=v||"لم تجب عن هذا السؤال";if(!v)s.parentElement.classList.add("no")});
+O.map((i,n)=>{const x=Q[i];return `<div class="r"><p class="q">${n+1}. ${x[1]}</p><div class="cmp"><div class="me"><b>إجابتك</b><span></span></div><div class="ok"><b>الإجابة الصحيحة</b>${x[2]}</div></div></div>`}).join("");
+document.querySelectorAll("#res .me span").forEach((s,i)=>{const v=(A[O[i]]||"").trim();s.textContent=v||"لم تجب عن هذا السؤال";if(!v)s.parentElement.classList.add("no")});
 $("#bk").onclick=back;$("#list").hidden=false;$("#list").hidden=true;$("#res").hidden=false;scrollTo(0,0)};
 
 $("#clr").onclick=()=>{if(!confirm("هل تريد مسح كل إجاباتك؟"))return;A={};sv("ar_ans",A);
-document.querySelectorAll("textarea[data-i]").forEach(t=>t.value="");prog();back()};
+document.querySelectorAll("textarea[data-i]").forEach(t=>t.value="");
+document.querySelectorAll(".op").forEach(b=>b.classList.remove("sel","right","wrong"));prog();back()};
 
 const tg=o=>document.body.classList.toggle("o",o);
 $("#nb").onclick=()=>tg(true);$("#cl").onclick=()=>tg(false);$("#ov").onclick=()=>tg(false);
